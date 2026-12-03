@@ -15,13 +15,16 @@ export async function proxy(request: NextRequest) {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet, headers) {
+      setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
-        if (headers) {
-          Object.entries(headers).forEach(([header, value]) => response.headers.set(header, value));
-        }
+
+        // Supabase SSR 0.7 does not pass cache headers to setAll, so set them
+        // explicitly whenever auth cookies are refreshed.
+        response.headers.set("Cache-Control", "private, no-store");
+        response.headers.set("Expires", "0");
+        response.headers.set("Pragma", "no-cache");
       },
     },
   });

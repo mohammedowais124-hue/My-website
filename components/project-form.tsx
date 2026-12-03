@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
 import { slugify } from "@/lib/utils";
-import type { Project } from "@/lib/types";
+import type { Project, ProjectStatus } from "@/lib/types";
 import { Save } from "lucide-react";
 import { ProjectMediaList } from "@/components/project-media-list";
 
@@ -16,7 +16,7 @@ export function ProjectForm({ project, media = [] }: { project?: Project; media?
   const [slug, setSlug] = useState(project?.slug ?? "");
   const [summary, setSummary] = useState(project?.summary ?? "");
   const [category, setCategory] = useState(project?.category ?? "Robotics & Automation");
-  const [status, setStatus] = useState(project?.status ?? "in_progress");
+  const [status, setStatus] = useState<ProjectStatus>(project?.status ?? "in_progress");
   const [technologies, setTechnologies] = useState(project?.technologies.join(", ") ?? "");
   const [overview, setOverview] = useState(project?.overview ?? "");
   const [problemStatement, setProblemStatement] = useState(project?.problem_statement ?? "");
@@ -101,7 +101,7 @@ export function ProjectForm({ project, media = [] }: { project?: Project; media?
         <label className="form-span-2">Project title<input required value={title} onChange={(event) => { setTitle(event.target.value); if (!project) setSlug(slugify(event.target.value)); }} placeholder="e.g. Automated chessboard" /></label>
         <label>URL slug<input required value={slug} onChange={(event) => setSlug(slugify(event.target.value))} placeholder="automated-chessboard" /></label>
         <label>Category<select value={category} onChange={(event) => setCategory(event.target.value)}>{["Robotics & Automation", "Embedded Systems", "Software Development", "Artificial Intelligence", "Quantum Computing", "Mechanical Engineering", "Research", "Other"].map((item) => <option key={item}>{item}</option>)}</select></label>
-        <label>Status<select value={status} onChange={(event) => setStatus(event.target.value)}><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="paused">Paused</option></select></label>
+        <label>Status<select value={status} onChange={(event) => setStatus(event.target.value as ProjectStatus)}><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="paused">Paused</option></select></label>
         <label>Technologies <span className="field-note">Comma separated</span><input value={technologies} onChange={(event) => setTechnologies(event.target.value)} placeholder="Arduino, C++, CAD" /></label>
         <label>Display order <span className="field-note">Lower numbers appear first</span><input type="number" value={displayOrder} onChange={(event) => setDisplayOrder(event.target.value)} /></label>
         <label className="form-span-2">Short summary<textarea required rows={2} value={summary} onChange={(event) => setSummary(event.target.value)} placeholder="A concise explanation of what this project does." /></label>
