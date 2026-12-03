@@ -63,3 +63,47 @@ export type SectionCounts = {
   events: number;
   education: number;
 };
+
+export type ComponentStudyPart = {
+  id: string;
+  image_id: string;
+  part_name: string;
+  marker_label: string;
+  description: string;
+  function_note: string | null;
+  specifications: string | null;
+  source_url: string | null;
+  x_percent: number;
+  y_percent: number;
+  display_order: number;
+};
+
+export type ComponentStudyImage = {
+  id: string;
+  study_id: string;
+  storage_path: string;
+  caption: string;
+  display_order: number;
+  image_url?: string;
+  parts: ComponentStudyPart[];
+};
+
+export type ComponentStudy = {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  model: string | null;
+  summary: string;
+  overview: string | null;
+  difficulty: "Beginner" | "Intermediate" | "Advanced";
+  study_date: string | null;
+  status: "Exploring" | "Documented" | "In progress";
+  is_featured: boolean;
+  is_published: boolean;
+  display_order: number;
+  created_at: string;
+  updated_at: string;
+  cover_url?: string | null;
+  images?: ComponentStudyImage[];
+};

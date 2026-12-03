@@ -14,6 +14,7 @@ const sections = [
   { key: "skills", label: "Technical skills", note: "Languages, tools and engineering domains" },
   { key: "events", label: "Events & leadership", note: "Clubs, workshops and competitions" },
   { key: "education", label: "Education", note: "Academic history and qualifications" },
+  { key: "component_studies", label: "Component Studies", note: "Hardware investigations with annotated inspection photos" },
 ];
 
 export function SectionVisibilityForm({ initial }: { initial: Record<string, boolean> }) {

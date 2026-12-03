@@ -1,6 +1,6 @@
 import { hasSupabaseEnv } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import type { JourneyEntry, Profile, Project } from "@/lib/types";
+import type { ComponentStudy, ComponentStudyImage, ComponentStudyPart, JourneyEntry, Profile, Project } from "@/lib/types";
 
 export const fallbackProfile: Profile = {
   full_name: "Owais",
@@ -119,6 +119,7 @@ export const publicSectionConfig = [
   { table: "skills", href: "/skills", label: "Skills", heading: "Technical skills" },
   { table: "events", href: "/events", label: "Community", heading: "Events & leadership" },
   { table: "education", href: "/education", label: "Education", heading: "Education" },
+  { table: "component_studies", href: "/component-studies", label: "Component Studies", heading: "Hardware investigations" },
 ] as const;
 
 export async function getPublishedSectionLinks() {
@@ -182,5 +183,63 @@ export async function getProjectMedia(projectId: string) {
     }));
   } catch {
     return [];
+  }
+}
+
+
+export async function getPublishedComponentStudies(): Promise<ComponentStudy[]> {
+  if (!hasSupabaseEnv()) return [];
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data: visibility } = await supabase.rpc("get_public_section_visibility");
+    if ((visibility as Record<string, boolean> | null)?.component_studies === false) return [];
+    const { data, error } = await supabase
+      .from("component_studies")
+      .select("*")
+      .eq("is_published", true)
+      .order("is_featured", { ascending: false })
+      .order("display_order", { ascending: true })
+      .order("created_at", { ascending: false });
+    if (error || !data?.length) return [];
+    return await Promise.all((data as ComponentStudy[]).map(async (study) => {
+      const { data: frame } = await supabase
+        .from("component_study_images")
+        .select("storage_path")
+        .eq("study_id", study.id)
+        .order("display_order", { ascending: true })
+        .limit(1)
+        .maybeSingle();
+      if (!frame?.storage_path) return study;
+      const { data: signed } = await supabase.storage.from("portfolio-assets").createSignedUrl(frame.storage_path, 3600);
+      return { ...study, cover_url: signed?.signedUrl ?? null };
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublishedComponentStudy(slug: string): Promise<ComponentStudy | null> {
+  if (!hasSupabaseEnv()) return null;
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data: visibility } = await supabase.rpc("get_public_section_visibility");
+    if ((visibility as Record<string, boolean> | null)?.component_studies === false) return null;
+    const { data, error } = await supabase.from("component_studies").select("*").eq("slug", slug).eq("is_published", true).maybeSingle();
+    if (error || !data) return null;
+    const study = data as ComponentStudy;
+    const { data: imageRows, error: imageError } = await supabase
+      .from("component_study_images")
+      .select("id,study_id,storage_path,caption,display_order")
+      .eq("study_id", study.id)
+      .order("display_order", { ascending: true });
+    if (imageError) return { ...study, images: [] };
+    const images = await Promise.all((imageRows ?? []).map(async (row) => {
+      const { data: parts } = await supabase.from("component_study_parts").select("*").eq("image_id", row.id).order("display_order", { ascending: true });
+      const { data: signed } = await supabase.storage.from("portfolio-assets").createSignedUrl(row.storage_path, 3600);
+      return { ...row, image_url: signed?.signedUrl ?? "", parts: (parts ?? []) as ComponentStudyPart[] } as ComponentStudyImage;
+    }));
+    return { ...study, images };
+  } catch {
+    return null;
   }
 }

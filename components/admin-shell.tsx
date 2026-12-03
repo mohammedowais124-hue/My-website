@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser";
-import { Activity, ArrowLeft, Award, FolderGit2, LayoutDashboard, LogOut, Settings2 } from "lucide-react";
+import { Activity, ArrowLeft, Award, Cpu, FolderGit2, LayoutDashboard, LogOut, Settings2 } from "lucide-react";
 
 const links = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/projects", label: "Projects & GitHub", icon: FolderGit2 },
+  { href: "/admin/component-studies", label: "Component Studies", icon: Cpu },
   { href: "/admin/journey", label: "Journey", icon: Activity },
   { href: "/admin/entries", label: "Experience & credentials", icon: Award },
   { href: "/admin/profile", label: "Profile & settings", icon: Settings2 },

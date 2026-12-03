@@ -26,7 +26,7 @@ The public landing page can run without connected services, but it will show onl
 ## 2. Supabase setup
 
 1. Create a Supabase project.
-2. Open **SQL Editor** and run `supabase/schema.sql`.
+2. Open **SQL Editor** and run `supabase/schema.sql`. If you already installed the original portfolio schema, run only `supabase/component-studies-migration.sql` to add the Component Studies tables and policies.
 3. In **Authentication → Users**, create one administrator user with the email/password you intend to use. Do not enable public sign-ups.
 4. Copy that user's UUID from the user details.
 5. In the SQL Editor, run the following with the real UUID:
@@ -70,12 +70,13 @@ The endpoint verifies `X-Hub-Signature-256` with HMAC-SHA256 before it writes to
 - **Journey:** add, edit, publish and delete engineering milestones; edit dates to control their chronological order.
 - **Experience & credentials:** create, edit, publish, delete and reorder internships, certifications, publications (including paper PDFs and metadata), skills, events and education entries.
 - **Profile & settings:** update biography, headline, contact links, profile picture and per-section visibility.
+- **Component Studies:** create hardware investigations with up to five inspection photos per study. Click a point on a photograph to place a numbered component marker, then document the part name, description, function, technical notes and datasheet/reference URL. Studies remain drafts until explicitly published.
 
 A section is visible only when it contains at least one published entry and its visibility switch is enabled. Turning off a section also blocks its public detail route. Drafts and empty sections are not rendered in the public navigation.
 
 ## 5. Data model
 
-The schema uses separate tables for `profiles`, `projects`, `github_repositories`, `project_media`, `experiences`, `certifications`, `publications`, `skills`, `journey_entries`, `events`, `education` and `site_settings`.
+The schema uses separate tables for `profiles`, `projects`, `github_repositories`, `project_media`, `experiences`, `certifications`, `publications`, `skills`, `journey_entries`, `events`, `education`, `site_settings`, `component_studies`, `component_study_images` and `component_study_parts`.
 
 GitHub repository records are deliberately separate from portfolio projects. This preserves the distinction between **code discovered on GitHub** and **work curated for a professional audience**. Project content can be edited independently of repository metadata.
 
@@ -86,7 +87,7 @@ GitHub repository records are deliberately separate from portfolio projects. Thi
 3. Configure the same variables from `.env.example` in Vercel Project Settings → Environment Variables.
 4. Add the production domain to Supabase Auth's allowed redirect/site URL configuration.
 5. Deploy, then configure the GitHub webhook using the production domain.
-6. Test the public site, admin login, repository sync, publishing, media upload and mobile layout.
+6. Test the public site, admin login, repository sync, Component Studies photo uploads and markers, publishing, media upload and mobile layout.
 
 ## Security notes
 
