@@ -13,7 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const routes: MetadataRoute.Sitemap = [
     { url: baseUrl, changeFrequency: "weekly", priority: 1 },
-    ...(projects.length ? [{ url: `${baseUrl}/projects`, changeFrequency: "weekly" as const, priority: 0.9 }] : []),
+    { url: `${baseUrl}/projects`, changeFrequency: "weekly" as const, priority: 0.9 },
+    { url: `${baseUrl}/projects/teardowns`, changeFrequency: "weekly" as const, priority: 0.85 },
     ...(journey.length ? [{ url: `${baseUrl}/journey`, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
     ...sections.map((section) => ({ url: `${baseUrl}${section.href}`, changeFrequency: "monthly" as const, priority: 0.6 })),
     ...componentStudies.map((study) => ({

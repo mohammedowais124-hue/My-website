@@ -16,7 +16,7 @@ export default async function HomePage() {
   ]);
 
   const navItems = [
-    ...(projects.length ? [{ href: "/projects", label: "Projects" }] : []),
+    { href: "/projects", label: "Projects" },
     ...(journey.length ? [{ href: "/journey", label: "Journey" }] : []),
     ...sections.map((section) => ({ href: section.href, label: section.label })),
     ...(profile.biography ? [{ href: "#about", label: "About" }] : []),
@@ -40,7 +40,11 @@ export default async function HomePage() {
             <p className="hero-description">{profile.headline}</p>
             <p className="hero-intro">{profile.introduction}</p>
             <div className="hero-actions">
-              {projects.length ? <Link href="/projects" className="button button-primary">Explore projects <ArrowUpRight size={16} /></Link> : null}
+              {projects.length ? (
+                <Link href="/projects" className="button button-primary">Explore projects <ArrowUpRight size={16} /></Link>
+              ) : (
+                <Link href="/projects/teardowns" className="button button-primary">Hardware teardowns <ArrowUpRight size={16} /></Link>
+              )}
               {githubUrl ? <a href={githubUrl} target="_blank" rel="noreferrer" className="button button-outline"><Github size={16} /> GitHub profile</a> : null}
               {profile.email ? <a href={`mailto:${profile.email}`} className="button button-outline">Get in touch <ArrowUpRight size={15} /></a> : null}
             </div>
