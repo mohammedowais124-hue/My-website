@@ -271,4 +271,35 @@ export const hardwareTeardowns: TeardownItem[] = [
       },
     ],
   },
+  {
+    id: "hair-dryer-teardown",
+    title: "Hair Dryer Teardown",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-03_at_14.31.51__1__7645b1a3.jpeg",
+    partsBreakdown: [
+      {
+        id: "hd-casing",
+        label: "Insulated Barrel Casing",
+        description:
+          "The yellow outer tube lined with heat-resistant shielding that directs hot air forward without letting the body melt.",
+        x: 31,
+        y: 61,
+      },
+      {
+        id: "hd-heating-coil",
+        label: "Heating Coil",
+        description:
+          "Coiled resistance wire wrapped around a heat-proof frame that warms up quickly when electricity passes through it.",
+        x: 55,
+        y: 56,
+      },
+      {
+        id: "hd-motor-fan",
+        label: "Blower Motor & Fan",
+        description:
+          "The small electric motor and orange fan blades that pull in room air and push it steadily across the heating coil.",
+        x: 64,
+        y: 75,
+      },
+    ],
+  },
 ];
