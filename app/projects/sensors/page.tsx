@@ -64,7 +64,7 @@ export default async function SensorsPage() {
           </p>
           <div className="page-meta">
             <span>{String(sensorItems.length).padStart(2, "0")} SENSORS</span>
-            <span>ARDUINO UNO R4 BENCH TESTS</span>
+            <span>ARDUINO UNO R4 &amp; ESP32 BENCH TESTS</span>
             <span>SELECT ANY PHOTO TO INSPECT</span>
           </div>
         </div>

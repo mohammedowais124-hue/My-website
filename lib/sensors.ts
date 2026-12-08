@@ -26,8 +26,22 @@ export const sensorItems: SensorItem[] = [
     name: "TTP223B Touch Sensor",
     principle: "Capacitive touch",
     howItWorks:
-      "Works like a smartphone screen by sensing tiny changes in electrical charge when your finger touches the circular pad, with no moving button needed. Here it is wired on a breadboard alongside the HC-SR04 ultrasonic sensor and a buzzer.",
-    image: "/assets/aistudio/IMG_9190_ccd51761.JPG",
+      "Works like a smartphone screen by sensing tiny changes in electrical charge when your finger touches the circular pad, with no moving button needed. Touching the pad sends a digital HIGH signal to the Arduino, switching the blue LED on.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.10__2__3e48f503.jpeg",
+    alternateImages: [
+      {
+        label: "Touched",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.10__2__3e48f503.jpeg",
+      },
+      {
+        label: "Idle",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.10__1__e95ee52a.jpeg",
+      },
+      {
+        label: "Breadboard",
+        src: "/assets/aistudio/IMG_9190_ccd51761.JPG",
+      },
+    ],
   },
   {
     id: "ky-008-red-laser-sensor",
@@ -92,8 +106,18 @@ export const sensorItems: SensorItem[] = [
     name: "SW-420 Vibration Switch Sensor",
     principle: "Internal spring contact",
     howItWorks:
-      "Senses taps, knocks, and shaking using a delicate internal spring switch that opens and closes momentarily when disturbed. The onboard comparator chip cleans up the signal so the Arduino can trigger an LED or alarm upon vibration.",
-    image: "/assets/aistudio/f747a604-4a37-4fbe-b0b2-e9038026ca78_6eff9db7.JPG",
+      "Senses taps, knocks, and shaking using a delicate internal spring switch that opens and closes momentarily when disturbed. The onboard comparator chip cleans up the signal so the Arduino can trigger the blue LED or an alarm upon vibration.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.02_caa85481.jpeg",
+    alternateImages: [
+      {
+        label: "Triggered",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.02_caa85481.jpeg",
+      },
+      {
+        label: "Idle",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.01__1__32fe200c.jpeg",
+      },
+    ],
   },
   {
     id: "dht11-temperature-humidity-sensor",
@@ -137,6 +161,10 @@ export const sensorItems: SensorItem[] = [
         label: "Bench view",
         src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.17.58__1__72467d7d.jpeg",
       },
+      {
+        label: "Side view",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.07_a1a19c6c.jpeg",
+      },
     ],
   },
   {
@@ -172,5 +200,27 @@ export const sensorItems: SensorItem[] = [
     howItWorks:
       "Receives rapid, invisible 38 kHz infrared light pulses sent by everyday TV or AC remote controls. Its metal-shielded receiver diode filters out normal room light and passes the button's digital code to the Arduino so each remote key can trigger an action.",
     image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.05__2__9e5cc69a.jpeg",
+  },
+  {
+    id: "tactile-push-button-switch",
+    name: "Tactile Push Button Switch",
+    principle: "Mechanical momentary contact",
+    howItWorks:
+      "Works as a spring-loaded switch that bridges two internal metal contacts only while the blue cap is pressed down. Wired on a breadboard to an ESP32, pressing the button completes the circuit and sends a digital input signal to turn the blue LED on until released.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.09_9e4b6166.jpeg",
+    alternateImages: [
+      {
+        label: "Pressed",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.09_9e4b6166.jpeg",
+      },
+      {
+        label: "Released",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.09__1__750a6d5a.jpeg",
+      },
+      {
+        label: "ESP32 wiring",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_10.34.14__2__c80bb2bf.jpeg",
+      },
+    ],
   },
 ];
