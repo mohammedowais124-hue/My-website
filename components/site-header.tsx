@@ -18,6 +18,7 @@ export type NavItem = {
 
 const DEFAULT_PROJECT_CHILDREN: NavChildItem[] = [
   { href: "/projects/teardowns", label: "Hardware Teardowns" },
+  { href: "/projects/sensors", label: "Sensors" },
   { href: "/projects", label: "All Projects" },
 ];
 

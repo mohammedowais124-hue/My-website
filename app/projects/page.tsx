@@ -8,6 +8,7 @@ import {
   getPublishedSectionLinks,
 } from "@/lib/portfolio";
 import { hardwareTeardowns } from "@/lib/teardowns";
+import { sensorItems } from "@/lib/sensors";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ProjectCard } from "@/components/project-card";
@@ -61,6 +62,7 @@ export default async function ProjectsPage() {
           <div className="page-meta">
             <span>{String(projects.length).padStart(2, "0")} PUBLISHED PROJECTS</span>
             <span>{String(hardwareTeardowns.length).padStart(2, "0")} HARDWARE TEARDOWNS</span>
+            <span>{String(sensorItems.length).padStart(2, "0")} SENSORS</span>
             {projects.length ? (
               <span>
                 LAST UPDATED /{" "}
@@ -76,15 +78,27 @@ export default async function ProjectsPage() {
 
       <section className="section">
         <div className="shell">
-          <Link href="/projects/teardowns" className="teardown-banner-link">
-            <div>
-              <div className="eyebrow">SUB-COLLECTION / {String(hardwareTeardowns.length).padStart(2, "0")} ITEMS</div>
-              <h2>Hardware Teardowns</h2>
-            </div>
-            <span className="card-arrow" aria-hidden="true">
-              <ArrowUpRight size={16} />
-            </span>
-          </Link>
+          <div className="projects-subcollections">
+            <Link href="/projects/teardowns" className="teardown-banner-link">
+              <div>
+                <div className="eyebrow">SUB-COLLECTION / {String(hardwareTeardowns.length).padStart(2, "0")} ITEMS</div>
+                <h2>Hardware Teardowns</h2>
+              </div>
+              <span className="card-arrow" aria-hidden="true">
+                <ArrowUpRight size={16} />
+              </span>
+            </Link>
+
+            <Link href="/projects/sensors" className="teardown-banner-link">
+              <div>
+                <div className="eyebrow">SUB-COLLECTION / {String(sensorItems.length).padStart(2, "0")} ITEMS</div>
+                <h2>Sensors</h2>
+              </div>
+              <span className="card-arrow" aria-hidden="true">
+                <ArrowUpRight size={16} />
+              </span>
+            </Link>
+          </div>
 
           {projects.length ? (
             <div className="project-grid">
