@@ -95,4 +95,82 @@ export const sensorItems: SensorItem[] = [
       "Senses taps, knocks, and shaking using a delicate internal spring switch that opens and closes momentarily when disturbed. The onboard comparator chip cleans up the signal so the Arduino can trigger an LED or alarm upon vibration.",
     image: "/assets/aistudio/f747a604-4a37-4fbe-b0b2-e9038026ca78_6eff9db7.JPG",
   },
+  {
+    id: "dht11-temperature-humidity-sensor",
+    name: "DHT11 Temperature and Humidity Sensor",
+    principle: "Air temperature & humidity",
+    howItWorks:
+      "Measures surrounding temperature and air humidity using a temperature-sensitive resistor and a moisture-absorbing element inside the blue grid housing. It sends both readings to the Arduino as a digital signal over a single data wire.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.02__1__0143d9e4.jpeg",
+    alternateImages: [
+      {
+        label: "Front view",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.02__1__0143d9e4.jpeg",
+      },
+      {
+        label: "Top view",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.02__2__21cefcee.jpeg",
+      },
+    ],
+  },
+  {
+    id: "ky-024-magnetic-hall-linear-sensor",
+    name: "KY-024 Magnetic Hall / Linear Sensor",
+    principle: "Magnetic field (Hall effect)",
+    howItWorks:
+      "Detects nearby magnets using the Hall effect—bringing a magnet close to the three-pin sensing tip shifts the voltage inside the chip. It outputs both an analog reading of magnetic strength and a digital trigger tuned by the blue dial, lighting the red LED when a magnet is near.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.17.30_2fd2e3ec.jpeg",
+  },
+  {
+    id: "voltage-sensor",
+    name: "Voltage Sensor",
+    principle: "Resistive voltage divider",
+    howItWorks:
+      "Safely measures voltages above the Arduino's 5V pin limit (up to 25V) by dividing the input voltage down by 5 using two onboard resistors. Here it scales down a 9V battery so the Arduino can safely read the lower voltage and calculate the real battery level.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.17.58_106e7cb7.jpeg",
+    alternateImages: [
+      {
+        label: "Close view",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.17.58_106e7cb7.jpeg",
+      },
+      {
+        label: "Bench view",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.17.58__1__72467d7d.jpeg",
+      },
+    ],
+  },
+  {
+    id: "soil-moisture-sensor",
+    name: "Soil Moisture Sensor",
+    principle: "Electrical conductivity",
+    howItWorks:
+      "Measures how wet soil or a damp surface is by passing a tiny electrical current between the two metal prongs of the fork probe. Because water conducts electricity better than dry soil, higher moisture lowers resistance and triggers the blue comparator board to light the yellow LED.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.04_de87c439.jpeg",
+    alternateImages: [
+      {
+        label: "Probe view",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.04_de87c439.jpeg",
+      },
+      {
+        label: "Lab view",
+        src: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.03__2__2a037bf9.jpeg",
+      },
+    ],
+  },
+  {
+    id: "tcrt5000-tracking-module",
+    name: "TCRT5000 Tracking Module",
+    principle: "Reflected infrared light",
+    howItWorks:
+      "Shines invisible infrared light onto a nearby surface and checks how much bounces back into its receiver. Light or white surfaces reflect the beam strongly while dark or black surfaces absorb it—letting line-following robots tell a black track apart from a light floor.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.05__1__3030de2d.jpeg",
+  },
+  {
+    id: "ky-022-infrared-sensor",
+    name: "KY-022 Infrared Sensor",
+    principle: "Coded infrared pulses",
+    howItWorks:
+      "Receives rapid, invisible 38 kHz infrared light pulses sent by everyday TV or AC remote controls. Its metal-shielded receiver diode filters out normal room light and passes the button's digital code to the Arduino so each remote key can trigger an action.",
+    image: "/assets/aistudio/WhatsApp_Image_2026-12-04_at_11.18.05__2__9e5cc69a.jpeg",
+  },
 ];
